@@ -80,4 +80,8 @@ Loan --> Member
 Loan --> Borrowable
 Hold --> Member
 
+Hold --> Borrowable
+note right of Book : 3-week Loan period
+note right of DVD : 1-week Loan period
+note right of Item : Unique catalogue numbers within the library
 @enduml
