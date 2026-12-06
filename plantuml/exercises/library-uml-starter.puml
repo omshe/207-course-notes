@@ -27,6 +27,60 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+interface Borrowable{
+    + getLoanPeriod() : int
+}
+
+class Book extends Item implements Borrowable{
+    - loanPeriod : int
+    + getLoanPeriod() : int
+}
+
+class DVD extends Item implements Borrowable{
+    - loanPeriod : int
+    + getLoanPeriod() : int
+}
+
+class ReferenceItem extends Item
+
+class Member {
+  - memberNumber : String
+  - lateFee : BigDecimal
+  + clearLateFee() : void
+}
+
+class Librarian{
+   + addItem(library : Library, item : Item) : void
+   + waiveLateFee(member : Member) : void
+}
+
+class Library {
+  + login(memberNumber : String) : Member
+  + addItem(item : Item) : void
+  + borrow(member : Member, item : Borrowable) : Loan
+  + placeHold(member : Member, item : Borrowable) : Hold
+  - findActiveLoan(item : Borrowable) : Loan
+}
+
+class Loan {
+  - dueDate : LocalDate
+  - returnedOn : LocalDate [0..1]
+  + isActive() : boolean
+}
+
+class Hold
+
+Library -- Item
+Library -- Member
+Library -- Loan
+Library -- Hold
+Librarian ..> Library
+Librarian ..> Member
+Loan --> Member
+Loan --> Borrowable
+Hold --> Member
+
+
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
