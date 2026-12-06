@@ -68,8 +68,6 @@ public class Extractor {
    */
   public static List<String> findCourseCodes(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: get a Matcher for text from COURSE_CODE, then loop with find(),
-    //       adding matcher.group() to results each time.
     Matcher cc_matcher = COURSE_CODE.matcher(text);
     while (cc_matcher.find()){
       results.add(cc_matcher.group());
@@ -104,7 +102,6 @@ public class Extractor {
    * @return the text with each email address replaced by {@code ***}
    */
   public static String maskEmails(String text) {
-    // TODO: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
     Pattern email = Pattern.compile("[\\w.%+-]+@[\\w.-][\\w.-]+\\.[a-z][a-z]+");
     Matcher email_matcher = email.matcher(text);
     text = email_matcher.replaceAll("***");

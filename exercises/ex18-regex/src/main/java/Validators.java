@@ -22,7 +22,6 @@ public class Validators {
    * @return true iff input is a valid email address
    */
   public static boolean isEmail(String input) {
-    // TODO: return input.matches("...") with an appropriate pattern.
     return input.matches("[\\w.%+-]+@[\\w.-][\\w.-]+\\.[a-z][a-z]+");
   }
 

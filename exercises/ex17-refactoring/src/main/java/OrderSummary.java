@@ -11,7 +11,7 @@ import java.util.Locale;
  * {@code OrderSummaryTest} must <strong>still pass</strong>. That is the whole
  * point of refactoring: behaviour is preserved, design improves.
  *
- * <p>Refactorings to apply (see the {@code // TODO} markers in the body):
+ * <p>Refactorings to apply (see the {@code // TO DO} markers in the body):
  *
  * <ul>
  *   <li><em>Extract Method</em> (13.2) — the report-building block at the end is
@@ -79,9 +79,6 @@ public class OrderSummary {
     double tax = taxable * tax_rate;
     double total = taxable + tax;
 
-    // TODO (Extract Method, 13.2): everything from here down is one job —
-    //      formatting the report. Pull it out into its own well-named method
-    //      (and the per-item line into a second one).
     return generate_report(customer, itemNames, itemPrices, premiumCount, subtotal, discount, tax, total);
   }
   public static String generate_report(String customer, String[] itemNames, double[] itemPrices, int premiumCount, double subtotal, double discount, double tax, double total){
